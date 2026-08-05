@@ -13,6 +13,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform bottomLeft;
     [SerializeField] private Transform bottomRight;
 
+    [SerializeField] private float maxTime = 10f;
+    private float currentTime;
+
     private int score = 0;
 
     private void Awake() {
@@ -20,13 +23,26 @@ public class GameManager : MonoBehaviour
     }
     void Start()
     {
+        currentTime = maxTime;
         SpawnMemory();
+    }
+
+    void Update() {
+        currentTime -= Time.deltaTime;
+
+        Debug.Log(currentTime);
+
+        if (currentTime <= 0) {
+            GameOver();
+        }
     }
 
     public void CollectMemory() {
         score++;
 
         Debug.Log("Score: " + score);
+
+        currentTime = maxTime;
 
         SpawnMemory();
 
@@ -56,5 +72,11 @@ public class GameManager : MonoBehaviour
         } while (Vector3.Distance(pos, ghost.position) < 3f);
 
         return pos;
+    }
+
+    void GameOver() {
+        Debug.Log("Game Over");
+
+        Time.timeScale = 0f;
     }
 }
