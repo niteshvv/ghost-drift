@@ -4,9 +4,14 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    public GameObject memoryPrefab;
+    [SerializeField] private GameObject memoryPrefab;
+    [SerializeField] private Transform ghost;
 
-    public Vector2 arenaSize = new Vector2(20f, 20f);
+    [Header("Corners")]
+    [SerializeField] private Transform topLeft;
+    [SerializeField] private Transform topRight;
+    [SerializeField] private Transform bottomLeft;
+    [SerializeField] private Transform bottomRight;
 
     private int score = 0;
 
@@ -32,11 +37,24 @@ public class GameManager : MonoBehaviour
     }
 
     void SpawnMemory() {
-        Vector3 position = new Vector3(
-            Random.Range(-arenaSize.x, arenaSize.x),
-            0,
-            Random.Range(-arenaSize.y, arenaSize.y));
+        Vector3 position = GetRandomSpawnPosition();
 
         Instantiate(memoryPrefab, position, Quaternion.identity);
+    }
+
+    Vector3 GetRandomSpawnPosition() {
+        Vector3 pos;
+
+        do {
+            float t = Random.value;
+
+            Vector3 left = Vector3.Lerp(bottomLeft.position, topLeft.position, t);
+            Vector3 right = Vector3.Lerp(bottomRight.position, topRight.position, t);
+
+            pos = Vector3.Lerp(left, right, Random.value);
+
+        } while (Vector3.Distance(pos, ghost.position) < 3f);
+
+        return pos;
     }
 }
