@@ -18,6 +18,9 @@ public class GameManager : MonoBehaviour
 
     private int score = 0;
 
+    private bool timerStarted = false;
+    private bool gameOver = false;
+
     private void Awake() {
         Instance = this;
     }
@@ -28,6 +31,13 @@ public class GameManager : MonoBehaviour
     }
 
     void Update() {
+
+        if (gameOver)
+            return;
+
+        if (!timerStarted)
+            return;
+
         currentTime -= Time.deltaTime;
 
         Debug.Log(currentTime);
@@ -35,6 +45,9 @@ public class GameManager : MonoBehaviour
         if (currentTime <= 0) {
             GameOver();
         }
+    }
+    public void StartTimer() {
+        timerStarted = true;
     }
 
     public void CollectMemory() {
@@ -75,6 +88,12 @@ public class GameManager : MonoBehaviour
     }
 
     void GameOver() {
+
+        if (gameOver)
+            return;
+
+        gameOver = true;
+
         Debug.Log("Game Over");
 
         Time.timeScale = 0f;

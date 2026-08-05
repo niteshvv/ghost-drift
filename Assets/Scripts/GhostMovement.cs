@@ -26,6 +26,10 @@ public class GhostMovement : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0)) {
             SetTargetDirection();
+            if (!isMoving) {
+                isMoving = true;
+                GameManager.Instance.StartTimer();
+            }
         }
     }
 
@@ -60,7 +64,6 @@ public class GhostMovement : MonoBehaviour
 
             if (targetDirection != Vector3.zero) {
                 targetDirection.Normalize();
-                isMoving = true;
             }
         }
     }
