@@ -1,0 +1,59 @@
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody))]
+public class GhostMovement : MonoBehaviour
+{
+    [Header("Movement")]
+    [SerializeField] private float acceleration = 8f;
+    [SerializeField] private float maxSpeed = 6f;
+    [SerializeField] private float turnSpeed = 5f;
+
+    private Rigidbody rb;
+    private Vector3 targetDirection;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+        rb.useGravity = false;
+        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+
+        targetDirection = transform.forward;
+    }
+
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0)) {
+            SetTargetDirection();
+        }
+    }
+
+    void FixedUpdate() {
+        // Rotate smoothly
+        Quaternion targetRotation = Quaternion.LookRotation(targetDirection);
+        rb.MoveRotation(Quaternion.Slerp(rb.rotation, targetRotation, turnSpeed * Time.fixedDeltaTime));
+
+        // Accelerate in facing direction
+        rb.linearVelocity += transform.forward * acceleration * Time.fixedDeltaTime;
+
+        // Clamp speed
+        if (rb.linearVelocity.magnitude > maxSpeed) {
+            rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
+        }
+    }
+
+    void SetTargetDirection() {
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+
+        Plane plane = new Plane(Vector3.up, Vector3.zero);
+
+        if (plane.Raycast(ray, out float distance)) {
+            Vector3 point = ray.GetPoint(distance);
+
+            targetDirection = point - transform.position;
+            targetDirection.y = 0f;
+
+            if (targetDirection != Vector3.zero)
+                targetDirection.Normalize();
+        }
+    }
+}
