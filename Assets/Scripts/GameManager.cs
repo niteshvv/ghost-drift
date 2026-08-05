@@ -13,6 +13,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform bottomLeft;
     [SerializeField] private Transform bottomRight;
 
+    [SerializeField] private Renderer ghostRenderer;
+    private Material ghostMaterial;
+
     [SerializeField] private float maxTime = 10f;
     private float currentTime;
 
@@ -26,6 +29,7 @@ public class GameManager : MonoBehaviour
     }
     void Start()
     {
+        ghostMaterial = ghostRenderer.material;
         currentTime = maxTime;
         SpawnMemory();
     }
@@ -39,6 +43,9 @@ public class GameManager : MonoBehaviour
             return;
 
         currentTime -= Time.deltaTime;
+
+        float percent = currentTime / maxTime;
+        ghostMaterial.SetFloat("_Fade", percent);
 
         Debug.Log(currentTime);
 
