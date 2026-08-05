@@ -11,6 +11,8 @@ public class GhostMovement : MonoBehaviour
     private Rigidbody rb;
     private Vector3 targetDirection;
 
+    private bool isMoving = false;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -28,6 +30,10 @@ public class GhostMovement : MonoBehaviour
     }
 
     void FixedUpdate() {
+
+        if (!isMoving)
+            return;
+
         // Rotate smoothly
         Quaternion targetRotation = Quaternion.LookRotation(targetDirection);
         rb.MoveRotation(Quaternion.Slerp(rb.rotation, targetRotation, turnSpeed * Time.fixedDeltaTime));
@@ -52,8 +58,10 @@ public class GhostMovement : MonoBehaviour
             targetDirection = point - transform.position;
             targetDirection.y = 0f;
 
-            if (targetDirection != Vector3.zero)
+            if (targetDirection != Vector3.zero) {
                 targetDirection.Normalize();
+                isMoving = true;
+            }
         }
     }
 }
