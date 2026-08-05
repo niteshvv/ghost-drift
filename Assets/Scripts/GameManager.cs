@@ -94,7 +94,7 @@ public class GameManager : MonoBehaviour
         return pos;
     }
 
-    void GameOver() {
+    public void GameOver() {
 
         if (gameOver)
             return;

@@ -279,6 +279,7 @@ GameObject:
   m_Component:
   - component: {fileID: 236628503}
   - component: {fileID: 236628504}
+  - component: {fileID: 236628505}
   m_Layer: 0
   m_Name: DeathBoundary1
   m_TagString: Untagged
@@ -295,8 +296,8 @@ Transform:
   m_GameObject: {fileID: 236628502}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.5, z: 0, w: 0.8660254}
-  m_LocalPosition: {x: 12.1, y: 0, z: 6.2}
-  m_LocalScale: {x: 31.04807, y: 1, z: 1}
+  m_LocalPosition: {x: 15.3, y: 0, z: 6.2}
+  m_LocalScale: {x: 36.9441, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1800908818}
@@ -322,6 +323,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &236628505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 236628502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a078e8b3eea515489b3135fefb8eb73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathZone
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -840,6 +853,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1028290269}
   - component: {fileID: 1028290270}
+  - component: {fileID: 1028290271}
   m_Layer: 0
   m_Name: DeathBoundary4
   m_TagString: Untagged
@@ -856,8 +870,8 @@ Transform:
   m_GameObject: {fileID: 1028290268}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.5, z: 0, w: 0.8660254}
-  m_LocalPosition: {x: -11.74, y: 0, z: 5.77}
-  m_LocalScale: {x: 28.997158, y: 1, z: 1}
+  m_LocalPosition: {x: -14.9, y: 0, z: 5.77}
+  m_LocalScale: {x: 35.326496, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1800908818}
@@ -883,6 +897,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1028290271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1028290268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a078e8b3eea515489b3135fefb8eb73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathZone
 --- !u!1 &1201258090
 GameObject:
   m_ObjectHideFlags: 0
@@ -924,6 +950,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1478188605}
   - component: {fileID: 1478188606}
+  - component: {fileID: 1478188607}
   m_Layer: 0
   m_Name: DeathBoundary2
   m_TagString: Untagged
@@ -940,8 +967,8 @@ Transform:
   m_GameObject: {fileID: 1478188604}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.14, y: 0, z: -4}
-  m_LocalScale: {x: 15.726295, y: 1, z: 1}
+  m_LocalPosition: {x: -0.14, y: 0, z: -6.7}
+  m_LocalScale: {x: 19.659443, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1800908818}
@@ -967,6 +994,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1478188607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1478188604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a078e8b3eea515489b3135fefb8eb73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathZone
 --- !u!1 &1727708343
 GameObject:
   m_ObjectHideFlags: 0
@@ -977,6 +1016,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1727708344}
   - component: {fileID: 1727708345}
+  - component: {fileID: 1727708346}
   m_Layer: 0
   m_Name: DeathBoundary3
   m_TagString: Untagged
@@ -1020,6 +1060,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1727708346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1727708343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a078e8b3eea515489b3135fefb8eb73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathZone
 --- !u!1 &1800908817
 GameObject:
   m_ObjectHideFlags: 0
