@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 
 public class GameManager : MonoBehaviour
 {
@@ -8,6 +10,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject firePrefab;
     [SerializeField] private GameObject memoryPrefab;
     [SerializeField] private Transform ghost;
+    [SerializeField] private GameObject gameOverUI;
 
     [Header("Corners")]
     [SerializeField] private Transform topLeft;
@@ -34,6 +37,7 @@ public class GameManager : MonoBehaviour
     }
     void Start()
     {
+        gameOverUI.SetActive(false);
         ghostMaterial = ghostRenderer.material;
         currentTime = maxTime;
         SpawnMemory();
@@ -135,9 +139,16 @@ public class GameManager : MonoBehaviour
 
         gameOver = true;
 
-        Debug.Log("Game Over");
+        gameOverUI.SetActive(true);
 
         Time.timeScale = 0f;
+    }
+
+    public void Retry() {
+
+        Time.timeScale = 1f;
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     int GetFireCount() {
