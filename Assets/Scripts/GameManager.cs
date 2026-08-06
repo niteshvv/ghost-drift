@@ -73,9 +73,9 @@ public class GameManager : MonoBehaviour
         timerStarted = true;
     }
 
-    public void CollectMemory() {
+    public void CollectMemory(int scoreToAdd) {
         points++;
-        score += 100;
+        score += scoreToAdd;
 
         scoreText.text = "Score: " + score.ToString();
 

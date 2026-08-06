@@ -67,6 +67,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdd1d8505d78d774da8a613c84d8bc62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoryShard
+  isPainfulMemory: 1
 --- !u!1001 &2775000086332211015
 PrefabInstance:
   m_ObjectHideFlags: 0
