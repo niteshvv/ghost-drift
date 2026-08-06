@@ -1,9 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
+    [SerializeField] private GameObject firePrefab;
     [SerializeField] private GameObject memoryPrefab;
     [SerializeField] private Transform ghost;
 
@@ -18,6 +20,9 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private float maxTime = 10f;
     private float currentTime;
+
+    private GameObject currentMemory;
+    private List<GameObject> fires = new List<GameObject>();
 
     private int score = 0;
 
@@ -66,16 +71,16 @@ public class GameManager : MonoBehaviour
 
         SpawnMemory();
 
+        SpawnFires();
+
         // Later:
-        // Reset timer
-        // Spawn fire
         // Increase difficulty
     }
 
     void SpawnMemory() {
         Vector3 position = GetRandomSpawnPosition();
 
-        Instantiate(memoryPrefab, position, Quaternion.identity);
+        currentMemory = Instantiate(memoryPrefab, position, Quaternion.identity);
     }
 
     Vector3 GetRandomSpawnPosition() {
@@ -94,6 +99,35 @@ public class GameManager : MonoBehaviour
         return pos;
     }
 
+    void SpawnFires() {
+        foreach (GameObject fire in fires) {
+            Destroy(fire);
+        }
+
+        fires.Clear();
+
+        int fireCount = GetFireCount();
+
+        //50% chance of spawning fires
+        if (Random.value > 0.5f) {
+            for (int i = 0; i < fireCount; i++) {
+                Vector3 position;
+
+                do {
+                    position = GetRandomSpawnPosition();
+
+                } while (
+                    Vector3.Distance(position, ghost.position) < 3f ||
+                    Vector3.Distance(position, currentMemory.transform.position) < 3f
+                );
+
+                GameObject fire = Instantiate(firePrefab, position, Quaternion.identity);
+
+                fires.Add(fire);
+            }
+        }
+    }
+
     public void GameOver() {
 
         if (gameOver)
@@ -104,5 +138,12 @@ public class GameManager : MonoBehaviour
         Debug.Log("Game Over");
 
         Time.timeScale = 0f;
+    }
+
+    int GetFireCount() {
+        if (score < 3)
+            return 0;
+
+        return 1 + (score - 3) / 3;
     }
 }
