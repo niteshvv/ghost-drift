@@ -31,6 +31,7 @@ public class GameManager : MonoBehaviour
     private GameObject currentMemory;
     private List<GameObject> fires = new List<GameObject>();
 
+    private int points = 0;
     private int score = 0;
 
     private bool timerStarted = false;
@@ -71,7 +72,8 @@ public class GameManager : MonoBehaviour
     }
 
     public void CollectMemory() {
-        score++;
+        points++;
+        score += 100;
 
         scoreText.text = "Score: " + score.ToString();
 
@@ -80,9 +82,6 @@ public class GameManager : MonoBehaviour
         SpawnMemory();
 
         SpawnFires();
-
-        // Later:
-        // Increase difficulty
     }
 
     void SpawnMemory() {
@@ -157,9 +156,9 @@ public class GameManager : MonoBehaviour
     }
 
     int GetFireCount() {
-        if (score < 3)
+        if (points < 3)
             return 0;
 
-        return 1 + (score - 3) / 3;
+        return 1 + (points - 3) / 3;
     }
 }
