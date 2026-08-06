@@ -19,6 +19,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject youWonUI;
     [SerializeField] private GameObject instructions2UI;
     [SerializeField] private GameObject instructions3UI;
+    [SerializeField] private GameObject bludTalkUI;
+    [SerializeField] private GameObject bludTalk2UI;
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI gameOverScoreText;
     [SerializeField] private TextMeshProUGUI gameOverMessageText;
@@ -89,6 +91,8 @@ public class GameManager : MonoBehaviour
         youWonUI.SetActive(false);
         instructions2UI.SetActive(false);
         instructions3UI.SetActive(false);
+        bludTalkUI.SetActive(false);
+        bludTalk2UI.SetActive(false);
         ghostMaterial = ghostRenderer.material;
         currentTime = maxTime;
         SpawnMemory();
@@ -130,6 +134,18 @@ public class GameManager : MonoBehaviour
             instructions3UI.SetActive(true);
         } else {
             instructions3UI.SetActive(false);
+        }
+
+        if (points >= 10 && points <= 12) {
+            bludTalkUI.SetActive(true);
+        } else {
+            bludTalkUI.SetActive(false);
+        }
+
+        if (points >= 20 && points <=22) {
+            bludTalk2UI.SetActive(true);
+        } else {
+            bludTalk2UI.SetActive(false);
         }
 
         if (points >= 30) {
@@ -234,6 +250,8 @@ public class GameManager : MonoBehaviour
         scoreText.text = "";
         instructions2UI.SetActive(false);
         instructions3UI.SetActive(false);
+        bludTalkUI.SetActive(false);
+        bludTalk2UI.SetActive(false);
 
         switch (typeOfDeath) {
             case 1: gameOverMessageText.text = fadeDeathMessages[Random.Range(0, fadeDeathMessages.Length)];
