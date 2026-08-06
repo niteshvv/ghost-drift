@@ -28,6 +28,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform bottomLeft;
     [SerializeField] private Transform bottomRight;
 
+    [SerializeField] private AudioSource musicSource;
+
     [SerializeField] private Renderer ghostRenderer;
     private Material ghostMaterial;
 
@@ -93,7 +95,7 @@ public class GameManager : MonoBehaviour
         float percent = currentTime / maxTime;
         ghostMaterial.SetFloat("_Fade", percent);
 
-        //Debug.Log(currentTime);
+        musicSource.volume = Mathf.Lerp(0.1f, 0.5f, percent);
 
         if (currentTime <= 0) {
             GameOver(1);
