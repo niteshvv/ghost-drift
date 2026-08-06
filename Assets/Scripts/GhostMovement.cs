@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -10,6 +11,9 @@ public class GhostMovement : MonoBehaviour
 
     [SerializeField] private Animator animator;
 
+    [SerializeField] private GameObject instructionsUI;
+    [SerializeField] private TextMeshProUGUI scoreText;
+
     private Rigidbody rb;
     private Vector3 targetDirection;
 
@@ -19,6 +23,8 @@ public class GhostMovement : MonoBehaviour
 
     void Start()
     {
+        instructionsUI.SetActive(true);
+        scoreText.text = "";
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
@@ -35,6 +41,8 @@ public class GhostMovement : MonoBehaviour
             SetTargetDirection();
             if (!isMoving) {
                 isMoving = true;
+                instructionsUI.SetActive(false);
+                scoreText.text = "Score: 0";
                 GameManager.Instance.StartTimer();
             }
         }
