@@ -17,6 +17,8 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private GameObject gameOverUI;
     [SerializeField] private GameObject youWonUI;
+    [SerializeField] private GameObject instructions2UI;
+    [SerializeField] private GameObject instructions3UI;
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI gameOverScoreText;
     [SerializeField] private TextMeshProUGUI gameOverMessageText;
@@ -85,6 +87,8 @@ public class GameManager : MonoBehaviour
     {
         gameOverUI.SetActive(false);
         youWonUI.SetActive(false);
+        instructions2UI.SetActive(false);
+        instructions3UI.SetActive(false);
         ghostMaterial = ghostRenderer.material;
         currentTime = maxTime;
         SpawnMemory();
@@ -116,7 +120,19 @@ public class GameManager : MonoBehaviour
     public void CollectMemory(bool isPainfulMemory) {
         points++;
 
-        if(points>=30) {
+        if (points==1) {
+            instructions2UI.SetActive(true);
+        } else {
+            instructions2UI.SetActive(false);
+        }
+
+        if (points == 2) {
+            instructions3UI.SetActive(true);
+        } else {
+            instructions3UI.SetActive(false);
+        }
+
+        if (points >= 30) {
             Debug.Log("You Won!");
             YouWon();
         }
@@ -216,8 +232,10 @@ public class GameManager : MonoBehaviour
         gameOver = true;
         gameOverScoreText.text = scoreText.text;
         scoreText.text = "";
+        instructions2UI.SetActive(false);
+        instructions3UI.SetActive(false);
 
-        switch(typeOfDeath) {
+        switch (typeOfDeath) {
             case 1: gameOverMessageText.text = fadeDeathMessages[Random.Range(0, fadeDeathMessages.Length)];
                 break;
             case 2:
@@ -242,10 +260,10 @@ public class GameManager : MonoBehaviour
         youWonScoreText.text = scoreText.text;
         scoreText.text = "";
 
-        if (hiddenScore >= 25 ) {
+        if (hiddenScore > 25 ) {
             youWonMessageText.text = "Blud got resurrected";
             youWonMessageSubtext.text = "\"The good memories gave Blud another chance\"";
-        } else if(hiddenScore >= 15 && hiddenScore < 25) {
+        } else if(hiddenScore >= 15 && hiddenScore <= 25) {
             youWonMessageText.text = "Blud moved on peacefully";
             youWonMessageSubtext.text = "\"Blud accepted every memory and found peace\"";
         } else {
