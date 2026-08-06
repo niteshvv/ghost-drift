@@ -13,6 +13,8 @@ public class GhostMovement : MonoBehaviour
 
     private bool isMoving = false;
 
+    private bool isDead = false;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -24,6 +26,9 @@ public class GhostMovement : MonoBehaviour
 
     void Update()
     {
+        if (isDead)
+            return;
+
         if (Input.GetMouseButtonDown(0)) {
             SetTargetDirection();
             if (!isMoving) {
@@ -71,5 +76,6 @@ public class GhostMovement : MonoBehaviour
     public void StopMovement() {
         isMoving = false;
         rb.linearVelocity = rb.linearVelocity.normalized * 0f;
+        isDead = true;
     }
 }
