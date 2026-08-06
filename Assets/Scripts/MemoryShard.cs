@@ -6,12 +6,7 @@ public class MemoryShard : MonoBehaviour
 
     private void OnTriggerEnter(Collider other) {
         if (other.CompareTag("Player")) {
-
-            if (isPainfulMemory) {
-                GameManager.Instance.CollectMemory(20);
-            } else {
-                GameManager.Instance.CollectMemory(50);
-            }
+            GameManager.Instance.CollectMemory(isPainfulMemory);
 
             Destroy(gameObject);
         }

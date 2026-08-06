@@ -14,8 +14,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform ghost;
 
     [SerializeField] private GameObject gameOverUI;
+    [SerializeField] private GameObject youWonUI;
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI gameOverScoreText;
+    [SerializeField] private TextMeshProUGUI youWonScoreText;
 
     [Header("Corners")]
     [SerializeField] private Transform topLeft;
@@ -35,6 +37,7 @@ public class GameManager : MonoBehaviour
 
     private int points = 0;
     private int score = 0;
+    private int hiddenScore = 0;
 
     private bool timerStarted = false;
     private bool gameOver = false;
@@ -45,6 +48,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         gameOverUI.SetActive(false);
+        youWonUI.SetActive(false);
         ghostMaterial = ghostRenderer.material;
         currentTime = maxTime;
         SpawnMemory();
@@ -63,20 +67,32 @@ public class GameManager : MonoBehaviour
         float percent = currentTime / maxTime;
         ghostMaterial.SetFloat("_Fade", percent);
 
-        Debug.Log(currentTime);
+        //Debug.Log(currentTime);
 
         if (currentTime <= 0) {
-            GameOver();
+            GameOver(1);
         }
     }
     public void StartTimer() {
         timerStarted = true;
     }
 
-    public void CollectMemory(int scoreToAdd) {
+    public void CollectMemory(bool isPainfulMemory) {
         points++;
-        score += scoreToAdd;
 
+        if(points>=30) {
+            Debug.Log("You Won!");
+            YouWon();
+        }
+
+        if (isPainfulMemory) {
+            score += 20;
+            hiddenScore--;
+        } else {
+            score += 50;
+            hiddenScore++;
+        }
+        Debug.Log("Hidden Score: " + hiddenScore);
         scoreText.text = "Score: " + score.ToString();
 
         currentTime = maxTime;
@@ -154,7 +170,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void GameOver() {
+    public void GameOver(int typeOfDeath) {
 
         if (gameOver)
             return;
@@ -162,7 +178,38 @@ public class GameManager : MonoBehaviour
         gameOver = true;
         gameOverScoreText.text = scoreText.text;
         scoreText.text = "";
+
+        switch(typeOfDeath) {
+            case 1: Debug.Log("soul faded away");
+                break;
+            case 2: Debug.Log("soul was burnt");
+                break;
+            case 3: Debug.Log("soul left the void");
+                break;
+            default: Debug.Log("Soul is no more");
+                break;
+        }
+
         gameOverUI.SetActive(true);
+
+        Time.timeScale = 0f;
+    }
+
+    public void YouWon() {
+
+        gameOver = true;
+        youWonScoreText.text = scoreText.text;
+        scoreText.text = "";
+
+        if (hiddenScore >=30 ) {
+            Debug.Log("resurected");
+        } else if(hiddenScore >= 20 && hiddenScore < 30) {
+            Debug.Log("peace");
+        } else {
+            Debug.Log("evil");
+        }
+
+        youWonUI.SetActive(true);
 
         Time.timeScale = 0f;
     }
