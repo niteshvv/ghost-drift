@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -10,7 +11,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject firePrefab;
     [SerializeField] private GameObject memoryPrefab;
     [SerializeField] private Transform ghost;
+
     [SerializeField] private GameObject gameOverUI;
+    [SerializeField] private TextMeshProUGUI scoreText;
+    [SerializeField] private TextMeshProUGUI gameOverScoreText;
 
     [Header("Corners")]
     [SerializeField] private Transform topLeft;
@@ -69,7 +73,7 @@ public class GameManager : MonoBehaviour
     public void CollectMemory() {
         score++;
 
-        Debug.Log("Score: " + score);
+        scoreText.text = "Score: " + score.ToString();
 
         currentTime = maxTime;
 
@@ -138,7 +142,8 @@ public class GameManager : MonoBehaviour
             return;
 
         gameOver = true;
-
+        gameOverScoreText.text = scoreText.text;
+        scoreText.text = "";
         gameOverUI.SetActive(true);
 
         Time.timeScale = 0f;
