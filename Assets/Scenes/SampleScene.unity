@@ -218,6 +218,7 @@ MonoBehaviour:
   youWonUI: {fileID: 1179295927}
   scoreText: {fileID: 2090401883}
   gameOverScoreText: {fileID: 2093901989}
+  gameOverMessageText: {fileID: 1945375957}
   youWonScoreText: {fileID: 1793340842}
   topLeft: {fileID: 1201258091}
   topRight: {fileID: 32908842}
@@ -225,6 +226,20 @@ MonoBehaviour:
   bottomRight: {fileID: 31255080}
   ghostRenderer: {fileID: 93616173}
   maxTime: 15
+  fireDeathMessages:
+  - Blud became ghost BBQ
+  - Blud got flame-grilled
+  - Blud got cooked
+  voidDeathMessages:
+  - Blud was lost in the void
+  - Blud took the wrong exit
+  - Blud forgot where the void ends
+  - Blud drifted into another dimension
+  - Blud went to the after-afterlife
+  fadeDeathMessages:
+  - Blud forgot who he was
+  - Blud faded into nothing
+  - Blud ran out of memories
 --- !u!4 &71990512
 Transform:
   m_ObjectHideFlags: 0
@@ -479,6 +494,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a078e8b3eea515489b3135fefb8eb73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathZone
+  isFire: 0
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1702,6 +1718,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a078e8b3eea515489b3135fefb8eb73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathZone
+  isFire: 0
 --- !u!1 &1150699278
 GameObject:
   m_ObjectHideFlags: 0
@@ -1957,6 +1974,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a078e8b3eea515489b3135fefb8eb73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathZone
+  isFire: 0
 --- !u!1 &1577756267
 GameObject:
   m_ObjectHideFlags: 0
@@ -2293,6 +2311,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a078e8b3eea515489b3135fefb8eb73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathZone
+  isFire: 0
 --- !u!1 &1793340841
 GameObject:
   m_ObjectHideFlags: 0
@@ -2578,8 +2597,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -1}
-  m_SizeDelta: {x: 555.2031, y: 71.0714}
+  m_AnchoredPosition: {x: -0.000061035, y: 14.9607}
+  m_SizeDelta: {x: 1920, y: 309.2535}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1945375957
 MonoBehaviour:
@@ -2601,10 +2620,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Blud left the void
+  m_text: Blud was lost in the void
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2645,7 +2664,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -2897,7 +2916,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 2194
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2

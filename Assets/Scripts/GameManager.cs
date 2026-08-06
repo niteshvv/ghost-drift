@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject youWonUI;
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI gameOverScoreText;
+    [SerializeField] private TextMeshProUGUI gameOverMessageText;
     [SerializeField] private TextMeshProUGUI youWonScoreText;
 
     [Header("Corners")]
@@ -41,6 +42,29 @@ public class GameManager : MonoBehaviour
 
     private bool timerStarted = false;
     private bool gameOver = false;
+
+    [SerializeField] 
+    private string[] fireDeathMessages = {
+        "Blud became ghost BBQ",
+        "Blud got flame-grilled",
+        "Blud got cooked"
+    };
+
+    [SerializeField]
+    private string[] voidDeathMessages = {
+        "Blud was lost in the void",
+        "Blud took the wrong exit",
+        "Blud forgot where the void ends",
+        "Blud drifted into another dimension",
+        "Blud went to the after-afterlife"
+    };
+
+    [SerializeField]
+    private string[] fadeDeathMessages = {
+        "Blud forgot who he was",
+        "Blud faded into nothing",
+        "Blud ran out of memories"
+    };
 
     private void Awake() {
         Instance = this;
@@ -180,13 +204,13 @@ public class GameManager : MonoBehaviour
         scoreText.text = "";
 
         switch(typeOfDeath) {
-            case 1: Debug.Log("soul faded away");
+            case 1: gameOverMessageText.text = fadeDeathMessages[Random.Range(0, fadeDeathMessages.Length)];
                 break;
-            case 2: Debug.Log("soul was burnt");
+            case 2: gameOverMessageText.text = fireDeathMessages[Random.Range(0, fireDeathMessages.Length)];
                 break;
-            case 3: Debug.Log("soul left the void");
+            case 3: gameOverMessageText.text = voidDeathMessages[Random.Range(0, voidDeathMessages.Length)];
                 break;
-            default: Debug.Log("Soul is no more");
+            default: gameOverMessageText.text = "Blud was lost in the void";
                 break;
         }
 
