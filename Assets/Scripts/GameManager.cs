@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private GameObject firePrefab;
     [SerializeField] private GameObject memoryPrefab;
+    [SerializeField] private GameObject painfulMemoryPrefab;
     [SerializeField] private Transform ghost;
 
     [SerializeField] private GameObject gameOverUI;
@@ -29,6 +30,7 @@ public class GameManager : MonoBehaviour
     private float currentTime;
 
     private GameObject currentMemory;
+    private GameObject currentPainMemory;
     private List<GameObject> fires = new List<GameObject>();
 
     private int points = 0;
@@ -79,18 +81,38 @@ public class GameManager : MonoBehaviour
 
         currentTime = maxTime;
 
+        if (currentMemory != null)
+            Destroy(currentMemory);
+
+        if (currentPainMemory != null)
+            Destroy(currentPainMemory);
+
         SpawnMemory();
+
+        if (points>=1)
+            SpawnPainfulMemory();
 
         SpawnFires();
     }
 
     void SpawnMemory() {
-        Vector3 position = GetRandomSpawnPosition();
+        Vector3 position = GetRandomSpawnPosition(3f);
 
         currentMemory = Instantiate(memoryPrefab, position, Quaternion.identity);
     }
 
-    Vector3 GetRandomSpawnPosition() {
+    void SpawnPainfulMemory() {
+        Vector3 position;
+
+        do {
+            position = GetRandomSpawnPosition(1f);
+
+        } while (Vector3.Distance(position, currentMemory.transform.position) < 1f);
+
+        currentPainMemory = Instantiate(painfulMemoryPrefab, position, Quaternion.identity);
+    }
+
+    Vector3 GetRandomSpawnPosition(float distanceFromGhost) {
         Vector3 pos;
 
         do {
@@ -101,7 +123,7 @@ public class GameManager : MonoBehaviour
 
             pos = Vector3.Lerp(left, right, Random.value);
 
-        } while (Vector3.Distance(pos, ghost.position) < 3f);
+        } while (Vector3.Distance(pos, ghost.position) < distanceFromGhost);
 
         return pos;
     }
@@ -121,12 +143,9 @@ public class GameManager : MonoBehaviour
                 Vector3 position;
 
                 do {
-                    position = GetRandomSpawnPosition();
+                    position = GetRandomSpawnPosition(3f);
 
-                } while (
-                    Vector3.Distance(position, ghost.position) < 3f ||
-                    Vector3.Distance(position, currentMemory.transform.position) < 3f
-                );
+                } while (Vector3.Distance(position, currentPainMemory.transform.position) < 3f);
 
                 GameObject fire = Instantiate(firePrefab, position, Quaternion.identity);
 

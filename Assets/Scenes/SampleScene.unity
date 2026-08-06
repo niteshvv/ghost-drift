@@ -212,6 +212,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   firePrefab: {fileID: 5254408272945548779, guid: c5ea0de8b540a02469f6194934378faa, type: 3}
   memoryPrefab: {fileID: 9152407812792088704, guid: b8e5a95ff27607c4ca76cd1c4b30716c, type: 3}
+  painfulMemoryPrefab: {fileID: 9152407812792088704, guid: 80162d7537c4b5145811f28674587220, type: 3}
   ghost: {fileID: 752147010}
   gameOverUI: {fileID: 1901728462}
   scoreText: {fileID: 2090401883}
