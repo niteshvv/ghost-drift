@@ -11,7 +11,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject firePrefab;
     [SerializeField] private GameObject memoryPrefab;
     [SerializeField] private GameObject painfulMemoryPrefab;
-    [SerializeField] private Transform ghost;
+    [SerializeField] private GameObject ghost;
 
     [SerializeField] private GameObject gameOverUI;
     [SerializeField] private GameObject youWonUI;
@@ -19,6 +19,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI gameOverScoreText;
     [SerializeField] private TextMeshProUGUI gameOverMessageText;
     [SerializeField] private TextMeshProUGUI youWonScoreText;
+    [SerializeField] private TextMeshProUGUI youWonMessageText;
+    [SerializeField] private TextMeshProUGUI youWonMessageSubtext;
 
     [Header("Corners")]
     [SerializeField] private Transform topLeft;
@@ -163,7 +165,7 @@ public class GameManager : MonoBehaviour
 
             pos = Vector3.Lerp(left, right, Random.value);
 
-        } while (Vector3.Distance(pos, ghost.position) < distanceFromGhost);
+        } while (Vector3.Distance(pos, ghost.transform.position) < distanceFromGhost);
 
         return pos;
     }
@@ -214,6 +216,7 @@ public class GameManager : MonoBehaviour
                 break;
         }
 
+        Destroy(ghost);
         gameOverUI.SetActive(true);
 
         Time.timeScale = 0f;
@@ -225,14 +228,18 @@ public class GameManager : MonoBehaviour
         youWonScoreText.text = scoreText.text;
         scoreText.text = "";
 
-        if (hiddenScore >=30 ) {
-            Debug.Log("resurected");
-        } else if(hiddenScore >= 20 && hiddenScore < 30) {
-            Debug.Log("peace");
+        if (hiddenScore >= 25 ) {
+            youWonMessageText.text = "Blud got resurrected";
+            youWonMessageSubtext.text = "\"The good memories gave Blud another chance\"";
+        } else if(hiddenScore >= 15 && hiddenScore < 25) {
+            youWonMessageText.text = "Blud moved on peacefully";
+            youWonMessageSubtext.text = "\"Blud accepted every memory and found peace\"";
         } else {
-            Debug.Log("evil");
+            youWonMessageText.text = "Blud started haunting people full-time";
+            youWonMessageSubtext.text = "\"The painful memories consumed Blud\"";
         }
 
+        Destroy(ghost);
         youWonUI.SetActive(true);
 
         Time.timeScale = 0f;
