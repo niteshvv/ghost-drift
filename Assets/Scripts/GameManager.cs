@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -12,6 +13,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject memoryPrefab;
     [SerializeField] private GameObject painfulMemoryPrefab;
     [SerializeField] private GameObject ghost;
+    [SerializeField] private GhostMovement ghostMovement;
 
     [SerializeField] private GameObject gameOverUI;
     [SerializeField] private GameObject youWonUI;
@@ -29,6 +31,11 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform bottomRight;
 
     [SerializeField] private AudioSource musicSource;
+    private AudioSource sfxSource;
+
+    [SerializeField] private AudioClip goodMemorySFX;
+    [SerializeField] private AudioClip painfulMemorySFX;
+    [SerializeField] private AudioClip fireDeathSFX;
 
     [SerializeField] private Renderer ghostRenderer;
     private Material ghostMaterial;
@@ -72,6 +79,7 @@ public class GameManager : MonoBehaviour
 
     private void Awake() {
         Instance = this;
+        sfxSource = GetComponent<AudioSource>();
     }
     void Start()
     {
@@ -114,9 +122,11 @@ public class GameManager : MonoBehaviour
         }
 
         if (isPainfulMemory) {
+            sfxSource.PlayOneShot(painfulMemorySFX);
             score += 20;
             hiddenScore--;
         } else {
+            sfxSource.PlayOneShot(goodMemorySFX);
             score += 50;
             hiddenScore++;
         }
@@ -210,8 +220,10 @@ public class GameManager : MonoBehaviour
         switch(typeOfDeath) {
             case 1: gameOverMessageText.text = fadeDeathMessages[Random.Range(0, fadeDeathMessages.Length)];
                 break;
-            case 2: gameOverMessageText.text = fireDeathMessages[Random.Range(0, fireDeathMessages.Length)];
-                break;
+            case 2:
+                ghostMovement.StopMovement();
+                StartCoroutine(FireDeathCoroutine());
+                return;
             case 3: gameOverMessageText.text = voidDeathMessages[Random.Range(0, voidDeathMessages.Length)];
                 break;
             default: gameOverMessageText.text = "Blud was lost in the void";
@@ -259,5 +271,20 @@ public class GameManager : MonoBehaviour
             return 0;
 
         return 1 + (points - 3) / 3;
+    }
+
+    private IEnumerator FireDeathCoroutine() {
+        sfxSource.PlayOneShot(fireDeathSFX);
+
+        gameOverMessageText.text =
+            fireDeathMessages[Random.Range(0, fireDeathMessages.Length)];
+
+        yield return new WaitForSeconds(fireDeathSFX.length);
+
+        Destroy(ghost);
+
+        gameOverUI.SetActive(true);
+
+        Time.timeScale = 0f;
     }
 }

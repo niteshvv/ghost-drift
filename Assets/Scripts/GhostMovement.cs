@@ -67,4 +67,9 @@ public class GhostMovement : MonoBehaviour
             }
         }
     }
+
+    public void StopMovement() {
+        isMoving = false;
+        rb.linearVelocity = rb.linearVelocity.normalized * 0f;
+    }
 }
