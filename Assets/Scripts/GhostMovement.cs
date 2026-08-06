@@ -8,6 +8,8 @@ public class GhostMovement : MonoBehaviour
     [SerializeField] private float maxSpeed = 6f;
     [SerializeField] private float turnSpeed = 5f;
 
+    [SerializeField] private Animator animator;
+
     private Rigidbody rb;
     private Vector3 targetDirection;
 
@@ -74,6 +76,7 @@ public class GhostMovement : MonoBehaviour
     }
 
     public void StopMovement() {
+        animator.SetTrigger("FireDeath");
         isMoving = false;
         rb.linearVelocity = rb.linearVelocity.normalized * 0f;
         isDead = true;
