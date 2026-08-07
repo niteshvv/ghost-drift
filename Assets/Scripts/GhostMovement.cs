@@ -1,9 +1,12 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
 public class GhostMovement : MonoBehaviour
 {
+    private InputSystem_Actions inputActions;
+
     [Header("Movement")]
     [SerializeField] private float acceleration = 8f;
     [SerializeField] private float maxSpeed = 6f;
@@ -21,6 +24,18 @@ public class GhostMovement : MonoBehaviour
 
     private bool isDead = false;
 
+    void Awake() {
+        inputActions = new InputSystem_Actions();
+    }
+
+    void OnEnable() {
+        inputActions.Enable();
+    }
+
+    void OnDisable() {
+        inputActions.Disable();
+    }
+
     void Start()
     {
         instructionsUI.SetActive(true);
@@ -37,7 +52,7 @@ public class GhostMovement : MonoBehaviour
         if (isDead)
             return;
 
-        if (Input.GetMouseButtonDown(0)) {
+        if (inputActions.Player.Point.WasPressedThisFrame()) {
             SetTargetDirection();
             if (!isMoving) {
                 isMoving = true;
@@ -67,7 +82,9 @@ public class GhostMovement : MonoBehaviour
     }
 
     void SetTargetDirection() {
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        Vector2 screenPosition = inputActions.Player.PointerPosition.ReadValue<Vector2>();
+
+        Ray ray = Camera.main.ScreenPointToRay(screenPosition);
 
         Plane plane = new Plane(Vector3.up, Vector3.zero);
 
