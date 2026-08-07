@@ -148,11 +148,6 @@ public class GameManager : MonoBehaviour
             bludTalk2UI.SetActive(false);
         }
 
-        if (points >= 30) {
-            Debug.Log("You Won!");
-            YouWon();
-        }
-
         if (isPainfulMemory) {
             sfxSource.PlayOneShot(painfulMemorySFX);
             score += 20;
@@ -172,6 +167,12 @@ public class GameManager : MonoBehaviour
 
         if (currentPainMemory != null)
             Destroy(currentPainMemory);
+
+        if (points >= 30) {
+            Debug.Log("You Won!");
+            YouWon();
+            return;
+        }
 
         SpawnMemory();
 
