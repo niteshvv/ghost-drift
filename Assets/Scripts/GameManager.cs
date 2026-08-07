@@ -124,13 +124,13 @@ public class GameManager : MonoBehaviour
     public void CollectMemory(bool isPainfulMemory) {
         points++;
 
-        if (points==1) {
+        if (points >= 1 && points < 3) {
             instructions2UI.SetActive(true);
         } else {
             instructions2UI.SetActive(false);
         }
 
-        if (points == 2) {
+        if (points >= 3 && points < 5) {
             instructions3UI.SetActive(true);
         } else {
             instructions3UI.SetActive(false);
