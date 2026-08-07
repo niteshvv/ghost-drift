@@ -136,13 +136,13 @@ public class GameManager : MonoBehaviour
             instructions3UI.SetActive(false);
         }
 
-        if (points >= 10 && points <= 12) {
+        if (points >= 10 && points < 12) {
             bludTalkUI.SetActive(true);
         } else {
             bludTalkUI.SetActive(false);
         }
 
-        if (points >= 20 && points <=22) {
+        if (points >= 20 && points < 22) {
             bludTalk2UI.SetActive(true);
         } else {
             bludTalk2UI.SetActive(false);
