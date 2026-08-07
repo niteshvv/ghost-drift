@@ -279,10 +279,10 @@ public class GameManager : MonoBehaviour
         youWonScoreText.text = scoreText.text;
         scoreText.text = "";
 
-        if (hiddenScore > 25 ) {
+        if (hiddenScore > 29 ) {
             youWonMessageText.text = "Blud got resurrected";
             youWonMessageSubtext.text = "\"The good memories gave Blud another chance\"";
-        } else if(hiddenScore >= 15 && hiddenScore <= 25) {
+        } else if(hiddenScore > 15 && hiddenScore <= 29) {
             youWonMessageText.text = "Blud moved on peacefully";
             youWonMessageSubtext.text = "\"Blud accepted every memory and found peace\"";
         } else {
