@@ -1,0 +1,74 @@
+
+# ==========================================
+# Unity C# Project - Git Attributes
+# ==========================================
+
+# Prioritize C# in GitHub language statistics
+*.cs linguist-language=C#
+
+# Exclude shader and graphics files from language statistics
+*.shader linguist-detectable=false
+*.cginc linguist-detectable=false
+*.hlsl linguist-detectable=false
+*.compute linguist-detectable=false
+*.glsl linguist-detectable=false
+*.glslinc linguist-detectable=false
+*.shadervariants linguist-detectable=false
+*.raytrace linguist-detectable=false
+
+# Unity asset files
+*.unity linguist-detectable=false
+*.prefab linguist-detectable=false
+*.asset linguist-detectable=false
+*.mat linguist-detectable=false
+*.meta linguist-detectable=false
+*.anim linguist-detectable=false
+*.controller linguist-detectable=false
+*.physicMaterial linguist-detectable=false
+*.renderTexture linguist-detectable=false
+
+# Exclude generated and build files
+*.dll linguist-detectable=false
+*.exe linguist-detectable=false
+*.pdb linguist-detectable=false
+*.so linguist-detectable=false
+*.dylib linguist-detectable=false
+*.aar linguist-detectable=false
+*.jar linguist-detectable=false
+*.zip linguist-detectable=false
+*.7z linguist-detectable=false
+
+# Exclude images, audio, and video
+*.png linguist-detectable=false
+*.jpg linguist-detectable=false
+*.jpeg linguist-detectable=false
+*.gif linguist-detectable=false
+*.bmp linguist-detectable=false
+*.tga linguist-detectable=false
+*.psd linguist-detectable=false
+*.tif linguist-detectable=false
+*.tiff linguist-detectable=false
+*.exr linguist-detectable=false
+*.hdr linguist-detectable=false
+*.fbx linguist-detectable=false
+*.obj linguist-detectable=false
+*.blend linguist-detectable=false
+*.wav linguist-detectable=false
+*.mp3 linguist-detectable=false
+*.ogg linguist-detectable=false
+*.mp4 linguist-detectable=false
+*.mov linguist-detectable=false
+
+# Normalize text files
+* text=auto
+
+# Preserve binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.fbx binary
+*.wav binary
+*.mp3 binary
+*.mp4 binary
+*.dll binary
+*.exe binary
