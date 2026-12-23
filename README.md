@@ -54,18 +54,18 @@ The memories collected throughout the game influence the final outcome, leading 
 | Unity Play | Browser Deployment |
 | itch.io | Game Publishing |
 
-## 🌐 Play the Game
+## Play the Game
 
 The game is available on the following platforms:
 
 - **itch.io:** [Play Blud Forgot](https://niteshv.itch.io/blud-forgot)
-- **Unity Play:** [Unity Play](https://play.unity.com/en/games/5907595b-9411-461b-85eb-974e46872dd2/blud-forgot)
+- **Unity Play:** [Play Blud Forgot](https://play.unity.com/en/games/5907595b-9411-461b-85eb-974e46872dd2/blud-forgot)
 
-## 🎥 Gameplay Showcase
+## Gameplay Showcase
 
 [![Blud Forgot Gameplay](https://img.youtube.com/vi/7DgR7yaPxkI/maxresdefault.jpg)](https://www.youtube.com/watch?v=7DgR7yaPxkI)
 
-## ⭐ Game Jam & Player Reviews
+## Game Jam & Player Reviews
 
 Developed for the **A Lil' Summer Game Jam** around the theme *Drifting*.
 
