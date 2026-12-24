@@ -51,7 +51,7 @@ The memories collected throughout the game influence the final outcome, leading 
 | Unity 6 | Game Engine |
 | C# | Programming and Gameplay Scripting |
 | Git | Version Control |
-| Unity Play | Browser Deployment |
+| Unity Play | Game Publishing |
 | itch.io | Game Publishing |
 
 ## Play the Game
